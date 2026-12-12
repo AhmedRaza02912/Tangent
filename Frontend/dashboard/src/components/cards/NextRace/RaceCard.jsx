@@ -5,7 +5,7 @@ import CalendarModal from './CalendarModal';
 import "./RaceCard.css";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
-
+const noRace = "../../../assets/Races/noRace.jpg";
 export default function RaceCard() {
   const [race, setRace] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -33,12 +33,12 @@ export default function RaceCard() {
   const raceName = loading
     ? "Loading..."
     : error
-      ? "Unavailable"
+      ? "The season hasn't started yet :("
       : race?.raceName;
   const raceDate = race ? new Date(`${race.date}T${race.time}`) : null;
   const backgroundImage = race?.circuitId
     ? (raceImages[race.circuitId] ?? null)
-    : null;
+    : noRace;
   const raceWeekend = race
     ? {
         raceName: race.raceName,

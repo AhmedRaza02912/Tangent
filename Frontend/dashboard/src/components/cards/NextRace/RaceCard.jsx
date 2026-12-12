@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import CountdownCard from "../Countdown/CountdownCard";
 import raceImages from "../../../utils/raceImages";
+import noRace from "../../../assets/Races/noRace.jpg";
 import CalendarModal from './CalendarModal';
 import "./RaceCard.css";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
-const noRace = "../../../assets/Races/noRace.jpg";
 export default function RaceCard() {
   const [race, setRace] = useState(null);
   const [loading, setLoading] = useState(true);
